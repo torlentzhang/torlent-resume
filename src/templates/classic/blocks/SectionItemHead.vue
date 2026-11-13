@@ -35,11 +35,11 @@ const tagLine = computed(() => [...(props.tags ?? []), ...(props.techStack ?? []
           :href="url"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs font-bold text-ink no-underline"
+          class="text-sm font-bold text-ink no-underline"
         >
           {{ title }}
         </component>
-        <span v-if="subtitle" class="ml-2 text-xs font-medium text-ink-muted">{{ subtitle }}</span>
+        <span v-if="subtitle" class="ml-2 text-xs font-medium text-[#555]">{{ subtitle }}</span>
       </div>
       <span v-if="metaText" class="flex-none text-xs text-ink-faint">{{ metaText }}</span>
     </div>

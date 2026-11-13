@@ -40,7 +40,11 @@ const portfolioItems = portfolioToItems(portfolio)
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-12 print:gap-0">
+  <!-- 三页强制一行：nowrap 不换行，每张 A4 用 shrink-0 保持 210mm 不被压缩；
+       屏幕态容器横向滚动，打印时恢复纵向流动 -->
+  <div
+    class="flex items-start gap-12 overflow-x-auto print:block print:overflow-visible print:gap-0"
+  >
     <!-- 第 1 页：个人信息 + 专业技能 + 个人优势 + 工作经历 + 教育背景（含语言能力） -->
     <A4>
       <header>
@@ -80,17 +84,22 @@ const portfolioItems = portfolioToItems(portfolio)
       </section>
     </A4>
 
-    <!-- 第 2 页：项目经历 -->
+    <!-- 第 2 页：项目经历（前两个） -->
     <A4>
       <section v-if="projectItems.length">
         <h2 class="section-title">项目经历</h2>
-        <SectionItem v-for="item in projectItems" :key="item.title" :item="item" />
+        <SectionItem v-for="item in projectItems.slice(0, 2)" :key="item.title" :item="item" />
       </section>
     </A4>
 
-    <!-- 第 3 页：作品集 -->
+    <!-- 第 3 页：项目经历（续）+ 作品集 -->
     <A4>
-      <section v-if="portfolioItems.length">
+      <section v-if="projectItems.length > 2">
+        <h2 class="section-title">项目经历（续）</h2>
+        <SectionItem v-for="item in projectItems.slice(2)" :key="item.title" :item="item" />
+      </section>
+
+      <section v-if="portfolioItems.length" class="section-block">
         <h2 class="section-title">作品集</h2>
         <SectionItem v-for="item in portfolioItems" :key="item.title" :item="item" />
       </section>

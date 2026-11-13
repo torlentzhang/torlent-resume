@@ -25,9 +25,14 @@ export interface Project {
   name: string
   period: string
   tags: string[]
+  /** 项目背景 */
   description: string
+  /** 核心职责 */
   responsibilities: string[]
   techStack: string[]
+  /** 项目亮点：方案设计、技术难点突破 */
+  highlights: string[]
+  /** 项目成果 */
   achievements: string[]
 }
 
@@ -65,6 +70,8 @@ export interface SectionItem {
   location?: string
   /** 一段概述（项目 / 作品集用） */
   description?: string
+  /** 概述的引导词，如「项目背景」；有值时概述前渲染加粗标签 */
+  descriptionLabel?: string
   /** 标签（项目 / 作品集用），渲染在头部第二行 */
   tags?: string[]
   /** 技术栈（项目 / 作品集用），与 tags 合并成一行 */
@@ -73,6 +80,11 @@ export interface SectionItem {
   url?: string
   /** 所有要点，已由数据层合并完毕 */
   items: string[]
+  /**
+   * 带引导词的分组要点，如「工作职责」「工作成果」。
+   * 有此字段时按分组渲染，忽略 items。
+   */
+  groups?: { label: string; items: string[] }[]
 }
 
 export interface PersonalInfo {

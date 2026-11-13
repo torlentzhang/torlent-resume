@@ -50,7 +50,7 @@ const metaRows = [
       <h1 class="row-start-3 text-lg font-bold tracking-name text-ink">
         {{ info.name }}
       </h1>
-      <p class="row-start-4 mt-0.5 text-[10.5px] leading-[15px] tracking-role text-ink-title">
+      <p class="row-start-4 mt-0.5 text-[10.5px] leading-[15px] tracking-role text-[#666]">
         {{ info.title }}
       </p>
     </div>
@@ -69,12 +69,12 @@ const metaRows = [
 <style scoped>
 /* 联系方式行在 v-for 里复用，收在这里 */
 .contact-row {
-  --at-apply: 'flex items-baseline gap-2 py-[3px] text-[11px] leading-4 border-b border-dotted border-rule-dotted';
+  --at-apply: 'flex items-baseline gap-2 py-[3px] text-[11px] leading-4 border-b border-dotted border-[#e0e0e0]';
 }
 .contact-label {
   --at-apply: 'w-12 flex-none text-ink-hint';
 }
 .contact-value {
-  --at-apply: 'min-w-0 text-ink-deep break-anywhere';
+  --at-apply: 'min-w-0 text-[#222] break-anywhere';
 }
 </style>

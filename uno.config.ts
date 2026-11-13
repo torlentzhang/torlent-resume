@@ -20,33 +20,23 @@ export default defineConfig({
     // 纸张几何：210×297mm，内边距上下 12mm、左右 18mm
     width: { a4: '210mm' },
     height: { a4: '297mm' },
-    // p-* 工具类查的是 theme.spacing
+    // p-* / m-* / gap-* 查的都是 theme.spacing。
+    // 值是「上下 左右」的简写形式，因此只有 p-a4、m-a4 这类完整属性可用；
+    // px-a4 / py-a4 / mt-a4 等单边类会生成非法的单边简写并静默失效，不要使用。
     spacing: { a4: '12mm 18mm' },
 
     colors: {
-      // classic 的黑白灰层级
+      // classic 的黑白灰层级：只在多处复用时才放这里，单点用色写在组件内
       ink: {
-        DEFAULT: '#111',
-        soft: '#333',
-        muted: '#555',
-        faint: '#777',
-        hint: '#888',
-        title: '#666',
-        deep: '#222',
+        DEFAULT: '#111', // 标题、bullet 点
+        soft: '#333', // 正文
+        faint: '#777', // 元信息、头像占位
+        hint: '#888', // 联系行标签、标签行
       },
       rule: {
-        DEFAULT: '#d4d4d4',
-        dotted: '#e0e0e0',
+        DEFAULT: '#d4d4d4', // 版块标题下边线、头像描边
       },
-      paper: '#ffffff',
-      canvas: '#f5f5f5',
-
-      // 沿用旧 tailwind.config.js 的自定义色
-      primary: '#165DFF',
-      'text-primary': '#1D2129',
-      'text-secondary': '#4E5969',
-      border: '#E5E6EB',
-      'tag-bg': '#F2F3F5',
+      paper: '#ffffff', // 纸张底色
     },
 
     boxShadow: {
@@ -66,18 +56,13 @@ export default defineConfig({
     // 内容溢出直接裁掉，由作者控制内容量。
     {
       'a4-sheet':
-        'w-a4 h-a4 p-a4 bg-paper overflow-hidden box-border print:[&:not(:last-child)]:break-after-page',
-    },
-    // default 模板的旧容器需要单页 grid 骨架（标题行 + 正文行），随 default 一起删
-    {
-      'resume-grid-sheet':
-        'w-a4 h-a4 p-a4 bg-paper overflow-hidden box-border grid grid-rows-[auto_minmax(0,1fr)] [align-content:start] gap-0',
+        'w-a4 h-a4 shrink-0 p-a4 bg-paper overflow-hidden box-border print:[&:not(:last-child)]:break-after-page',
     },
 
     // ---------- 版块 ----------
     [
       'section-title',
-      'pb-[5px] border-b border-rule text-xs font-bold tracking-title text-gray-900 print:break-after-avoid print:break-inside-avoid',
+      'pb-[5px] border-b border-rule text-base font-bold tracking-title text-gray-900 print:break-after-avoid print:break-inside-avoid',
     ],
     ['section-block', 'mt-[22px]'],
 

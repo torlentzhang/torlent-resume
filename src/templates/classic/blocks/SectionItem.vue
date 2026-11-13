@@ -2,6 +2,9 @@
 /**
  * 版块内的一个条目：条目头 + 可选概述 + 要点列表。
  * 教育 / 工作 / 项目 / 作品集共用这一种渲染，数据结构由 SectionItem 统一。
+ *
+ * 要点有两种形态：平铺的 items，或带引导词分组的 groups
+ * （如「工作职责」「工作成果」），有 groups 时按分组渲染。
  */
 import type { SectionItem } from '@/types'
 import SectionItemHead from './SectionItemHead.vue'
@@ -24,9 +27,26 @@ defineProps<{
       :tech-stack="item.techStack"
     />
 
-    <p v-if="item.description" class="bullet mt-1">{{ item.description }}</p>
+    <!-- 概述：有 descriptionLabel 时渲染加粗引导词（如「项目背景」） -->
+    <div v-if="item.description" class="mt-1">
+      <p v-if="item.descriptionLabel" class="text-xs font-bold text-ink">
+        {{ item.descriptionLabel }}
+      </p>
+      <p class="bullet">{{ item.description }}</p>
+    </div>
 
-    <ul v-if="item.items.length" class="mt-1 space-y-1">
+    <!-- 带引导词的分组（工作职责 / 工作成果） -->
+    <template v-if="item.groups?.length">
+      <div v-for="group in item.groups" :key="group.label" class="mt-1">
+        <p class="text-xs font-bold text-ink">{{ group.label }}</p>
+        <ul class="mt-0.5 space-y-1">
+          <Bullet v-for="(text, index) in group.items" :key="index" :text="text" />
+        </ul>
+      </div>
+    </template>
+
+    <!-- 平铺形态 -->
+    <ul v-else-if="item.items.length" class="mt-1 space-y-1">
       <Bullet v-for="(text, index) in item.items" :key="index" :text="text" />
     </ul>
   </div>

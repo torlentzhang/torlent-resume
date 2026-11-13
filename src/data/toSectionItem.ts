@@ -19,25 +19,48 @@ export function educationToItems(list: Education[]): SectionItem[] {
 }
 
 export function workToItems(list: WorkExperience[]): SectionItem[] {
-  return list.map((work) => ({
-    title: work.company,
-    subtitle: work.position,
-    period: work.period,
-    location: work.location,
-    // 职责在前、业绩在后，与前端的既有渲染顺序一致
-    items: [...work.responsibilities, ...work.achievements],
-  }))
+  return list.map((work) => {
+    const groups: { label: string; items: string[] }[] = []
+    if (work.responsibilities.length)
+      groups.push({ label: '工作职责', items: work.responsibilities })
+    if (work.achievements.length) groups.push({ label: '工作成果', items: work.achievements })
+
+    return {
+      title: work.company,
+      subtitle: work.position,
+      period: work.period,
+      location: work.location,
+      // 职责与成果各自成组；groups 优先于 items 渲染
+      items: [],
+      groups,
+    }
+  })
 }
 
 export function projectToItems(list: Project[]): SectionItem[] {
-  return list.map((project) => ({
-    title: project.name,
-    period: project.period,
-    description: project.description,
-    tags: project.tags,
-    techStack: project.techStack,
-    items: [...project.responsibilities, ...project.achievements],
-  }))
+  return list.map((project) => {
+    const groups: { label: string; items: string[] }[] = []
+    if (project.responsibilities.length) {
+      groups.push({ label: '核心职责', items: project.responsibilities })
+    }
+    if (project.highlights.length) {
+      groups.push({ label: '项目亮点', items: project.highlights })
+    }
+    if (project.achievements.length) {
+      groups.push({ label: '项目成果', items: project.achievements })
+    }
+
+    return {
+      title: project.name,
+      period: project.period,
+      description: project.description,
+      descriptionLabel: '项目背景',
+      tags: project.tags,
+      techStack: project.techStack,
+      items: [],
+      groups,
+    }
+  })
 }
 
 export function portfolioToItems(list: PortfolioProject[]): SectionItem[] {
