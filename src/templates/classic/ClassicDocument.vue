@@ -6,7 +6,7 @@
  * 纸张尺寸、内边距、白底、裁切、打印分页都在 A4.vue 内，本组件不管。
  *
  * 版块标题直接写 <h2 class="section-title">，版块内的条目交给 SectionItem。
- * 本组件没有 style 块。
+ * 版块级样式（标题、版块间距）收在本组件的 scoped style 里，只有这个模板用到。
  *
  * 这是唯一读取 resumeData 的地方，版块组件只收 props。
  */
@@ -106,3 +106,15 @@ const portfolioItems = portfolioToItems(portfolio)
     </A4>
   </div>
 </template>
+
+<style scoped>
+/* 版块标题：加粗 + 下边框，打印时不许落在页尾 */
+.section-title {
+  --at-apply: 'pb-[5px] border-b border-rule text-base font-bold tracking-title text-gray-900 print:break-after-avoid print:break-inside-avoid';
+}
+
+/* 版块之间的间距 */
+.section-block {
+  --at-apply: 'mt-[22px]';
+}
+</style>

@@ -58,26 +58,5 @@ export default defineConfig({
       'a4-sheet':
         'w-a4 h-a4 shrink-0 p-a4 bg-paper overflow-hidden box-border print:[&:not(:last-child)]:break-after-page',
     },
-
-    // ---------- 版块 ----------
-    [
-      'section-title',
-      'pb-[5px] border-b border-rule text-base font-bold tracking-title text-gray-900 print:break-after-avoid print:break-inside-avoid',
-    ],
-    ['section-block', 'mt-[22px]'],
-
-    // ---------- 条目 ----------
-    ['section-item-block', 'mt-3'],
-
-    // ---------- 内容 ----------
-    // 项目符号用 before: 伪元素；400+ 条要点复用
-    [
-      'bullet',
-      [
-        'relative pl-3 text-xs text-ink-soft',
-        'before:content-[""] before:absolute before:left-0 before:top-[0.72em]',
-        'before:w-[3px] before:h-[3px] before:bg-ink',
-      ].join(' '),
-    ],
   ],
 })
