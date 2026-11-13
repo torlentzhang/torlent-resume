@@ -6,7 +6,7 @@ import type { ResumeTemplate } from '@/types'
  */
 const modules = import.meta.glob<{ default: ResumeTemplate }>('./*/index.ts', { eager: true })
 
-export const DEFAULT_TEMPLATE_ID = 'default'
+export const DEFAULT_TEMPLATE_ID = 'classic'
 
 export const resumeTemplates: ResumeTemplate[] = Object.values(modules)
   .map((module) => module.default)

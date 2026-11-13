@@ -12,9 +12,6 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     A4: typeof import('./components/A4.vue')['default']
-    PersonalInfo: typeof import('./components/page/personal-info/index.vue')['default']
-    ProjectExperience: typeof import('./components/page/project-experience/index.vue')['default']
-    ResumeSheet: typeof import('./components/page/ResumeSheet.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }
