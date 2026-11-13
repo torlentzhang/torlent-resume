@@ -11,7 +11,6 @@
  * 样式：两栏布局与左列栅格只在模板里用一次，直接写工具类；
  * 联系方式行在 v-for 内复用，用 --at-apply 收在 style 里。
  */
-import { ref } from 'vue'
 import type { PersonalInfo } from '@/types'
 
 const props = defineProps<{

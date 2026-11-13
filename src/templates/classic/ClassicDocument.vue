@@ -17,13 +17,20 @@ import {
   projectToItems,
   portfolioToItems,
 } from '@/data/toSectionItem'
-import A4 from '@/components/A4.vue'
 import Bullet from './blocks/Bullet.vue'
 import Profile from './blocks/Profile.vue'
 import SectionItem from './blocks/SectionItem.vue'
 
-const { personalInfo, advantages, education, workExperience, projects, portfolio, languages } =
-  resumeData
+const {
+  personalInfo,
+  personalSkills,
+  advantages,
+  education,
+  workExperience,
+  projects,
+  portfolio,
+  languages,
+} = resumeData
 
 // 数据是构建期常量，直接转换，不需要 computed
 const educationItems = educationToItems(education)
@@ -34,11 +41,18 @@ const portfolioItems = portfolioToItems(portfolio)
 
 <template>
   <div class="flex flex-col items-center gap-12 print:gap-0">
-    <!-- 第 1 页：个人信息 + 个人优势 + 工作经历 + 教育背景（含语言能力） -->
+    <!-- 第 1 页：个人信息 + 专业技能 + 个人优势 + 工作经历 + 教育背景（含语言能力） -->
     <A4>
       <header>
         <Profile :info="personalInfo" />
       </header>
+
+      <section v-if="personalSkills.length" class="section-block">
+        <h2 class="section-title">专业技能</h2>
+        <ul class="mt-2 space-y-1">
+          <Bullet v-for="(text, index) in personalSkills" :key="index" :text="text" />
+        </ul>
+      </section>
 
       <section v-if="advantages.length" class="section-block">
         <h2 class="section-title">个人优势</h2>

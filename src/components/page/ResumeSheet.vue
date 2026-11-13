@@ -6,7 +6,6 @@
  * 内容超出单页时会被裁切，因此这里持续监测并在开发期显式告警：
  * 屏幕预览会给容器加红框（.resume-overflow），打印时该样式不生效。
  */
-import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const sheetRef = ref<HTMLElement | null>(null)
 let observer: ResizeObserver | null = null

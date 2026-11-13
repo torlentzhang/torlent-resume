@@ -5,3 +5,7 @@ package-lock.json
 # Markdown 不参与格式化：AGENTS.md 是工作区说明，README/docs 的对齐表格
 # 会被 Prettier 重排，收益低且干扰 diff
 *.md
+
+# unplugin 生成的类型声明，由插件维护格式
+src/auto-imports.d.ts
+src/components.d.ts

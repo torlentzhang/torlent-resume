@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { resumeData } from '@/data'
 import ResumeSheet from '@/components/page/ResumeSheet.vue'
 

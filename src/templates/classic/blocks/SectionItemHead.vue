@@ -7,7 +7,6 @@
  *
  * 样式全部是预设工具类，无 shortcut、无 style 块。
  */
-import { computed } from 'vue'
 
 const props = defineProps<{
   title: string

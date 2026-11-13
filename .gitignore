@@ -38,3 +38,7 @@ backup/
 .trae
 .trae-html-share-packages/
 .screenshots/
+
+# unplugin 生成的类型声明：**必须提交**。
+# 若忽略，新克隆在没有跑过 dev 的情况下 npm run build 会失败
+# （vue-tsc 找不到 ref / computed 等自动导入的类型，实测 10 处 TS2304）。

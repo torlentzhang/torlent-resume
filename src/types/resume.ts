@@ -87,12 +87,11 @@ export interface PersonalInfo {
   availableDate: string
 }
 
-export interface PersonalSkills {
-  frontend: string[]
-  frameworks: string[]
-  engineering: string[]
-  other: string[]
-}
+/**
+ * 专业技能：每条是一句完整的技能描述（熟练度 + 技术 + 特性），
+ * 而不是单纯的名称罗列。
+ */
+export type PersonalSkills = string[]
 
 export interface ResumeData {
   personalInfo: PersonalInfo

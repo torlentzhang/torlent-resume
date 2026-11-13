@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
 import { DEFAULT_TEMPLATE_ID, getResumeTemplate, resumeTemplates } from '@/templates/registry'
 import type { ResumeTemplate } from '@/types'
 
