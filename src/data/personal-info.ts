@@ -7,7 +7,7 @@ import type { PersonalInfo } from '@/types'
 export const personalInfo: PersonalInfo = {
   name: '张三',
   title: '高级前端开发工程师',
-  avatar: '/证件照.png',
+  avatar: '',
   age: '31岁',
   workYears: '7年',
   education: '硕士',

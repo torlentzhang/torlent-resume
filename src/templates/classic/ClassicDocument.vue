@@ -15,7 +15,7 @@ import {
   educationToItems,
   workToItems,
   projectToItems,
-  portfolioToItems,
+  // portfolioToItems,
 } from '@/data/toSectionItem'
 import Bullet from './blocks/Bullet.vue'
 import Profile from './blocks/Profile.vue'
@@ -28,7 +28,7 @@ const {
   education,
   workExperience,
   projects,
-  portfolio,
+  // portfolio,
   languages,
 } = resumeData
 
@@ -36,7 +36,8 @@ const {
 const educationItems = educationToItems(education)
 const workItems = workToItems(workExperience)
 const projectItems = projectToItems(projects)
-const portfolioItems = portfolioToItems(portfolio)
+// 作品集暂时关闭：恢复下方模板的 <section> 时，把这两行一起取消注释
+// const portfolioItems = portfolioToItems(portfolio)
 </script>
 
 <template>
@@ -92,17 +93,19 @@ const portfolioItems = portfolioToItems(portfolio)
       </section>
     </A4>
 
-    <!-- 第 3 页：项目经历（续）+ 作品集 -->
+    <!-- 第 3 页：项目经历（续） -->
     <A4>
       <section v-if="projectItems.length > 2">
         <h2 class="section-title">项目经历（续）</h2>
         <SectionItem v-for="item in projectItems.slice(2)" :key="item.title" :item="item" />
       </section>
 
+      <!-- 作品集暂时关闭
       <section v-if="portfolioItems.length" class="section-block">
         <h2 class="section-title">作品集</h2>
         <SectionItem v-for="item in portfolioItems" :key="item.title" :item="item" />
       </section>
+      -->
     </A4>
   </div>
 </template>

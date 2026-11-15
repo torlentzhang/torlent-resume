@@ -19,6 +19,11 @@ const props = defineProps<{
 
 const avatarBroken = ref(false)
 
+/** 头像地址：未配置或加载失败时回落占位图 */
+const avatarSrc = computed(() =>
+  props.info.avatar && !avatarBroken.value ? props.info.avatar : '/avatar-placeholder.svg',
+)
+
 const metaRows = [
   { label: '年龄', value: props.info.age },
   { label: '工作年限', value: props.info.workYears },
@@ -33,19 +38,13 @@ const metaRows = [
   <div class="grid grid-cols-[112px_minmax(0,1fr)] gap-6 items-stretch pb-3 border-b border-ink">
     <!-- 左列：头像 → 姓名 → 岗位，姓名与岗位贴底 -->
     <div class="grid grid-rows-[auto_1fr_auto_auto] justify-items-center text-center">
+      <!-- 头像：未配置或加载失败时，回落到 public 下的占位图，保持尺寸一致 -->
       <img
-        v-if="info.avatar && !avatarBroken"
-        :src="info.avatar"
+        :src="avatarSrc"
         :alt="`${info.name}的头像`"
-        class="w-[66px] h-[66px] rounded-full border border-gray-300 object-cover grayscale"
+        class="w-[66px] h-[66px] rounded-full border border-gray-300 object-cover"
         @error="avatarBroken = true"
       />
-      <div
-        v-else
-        class="flex w-[66px] h-[66px] items-center justify-center rounded-full border border-gray-300 bg-gray-100 text-ink-faint"
-      >
-        {{ info.name.slice(0, 1) }}
-      </div>
 
       <h1 class="row-start-3 text-lg font-bold tracking-name text-ink">
         {{ info.name }}
