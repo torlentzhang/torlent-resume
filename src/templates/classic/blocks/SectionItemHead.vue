@@ -22,6 +22,9 @@ const props = defineProps<{
 /** 右侧元信息：时间 · 地点 */
 const metaText = computed(() => [props.period, props.location].filter(Boolean).join(' · '))
 
+/** 右侧链接文本：去掉协议前缀以节省宽度 */
+const urlText = computed(() => props.url?.replace(/^https?:\/\//, ''))
+
 /** 第二行：标签与技术栈用「/」连接 */
 const tagLine = computed(() => [...(props.tags ?? []), ...(props.techStack ?? [])].join(' / '))
 </script>
@@ -41,7 +44,18 @@ const tagLine = computed(() => [...(props.tags ?? []), ...(props.techStack ?? []
         </component>
         <span v-if="subtitle" class="ml-2 text-xs font-medium text-[#555]">{{ subtitle }}</span>
       </div>
-      <span v-if="metaText" class="flex-none text-xs text-ink-faint">{{ metaText }}</span>
+      <span v-if="metaText || urlText" class="flex-none text-xs text-ink-faint">
+        <template v-if="metaText">{{ metaText }}</template>
+        <span v-if="metaText && urlText" class="mx-1">·</span>
+        <a
+          v-if="urlText"
+          :href="url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-dotted underline-offset-2"
+          >{{ urlText }}</a
+        >
+      </span>
     </div>
     <p v-if="tagLine" class="mt-px text-[10px] leading-[15px] text-ink-hint break-anywhere">
       {{ tagLine }}

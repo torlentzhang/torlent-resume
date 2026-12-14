@@ -56,7 +56,7 @@ export default defineConfig({
     // 内容溢出直接裁掉，由作者控制内容量。
     {
       'a4-sheet':
-        'w-a4 h-a4 shrink-0 p-a4 bg-paper overflow-hidden box-border print:[&:not(:last-child)]:break-after-page',
+        'w-a4 h-a4 shrink-0 p-a4 bg-paper box-border print:[&:not(:last-child)]:break-after-page',
     },
   ],
 })

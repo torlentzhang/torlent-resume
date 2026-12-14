@@ -30,7 +30,7 @@ const metaRows = [
   { label: '学历', value: props.info.education },
   { label: '电话', value: props.info.phone },
   { label: '邮箱', value: props.info.email },
-  { label: '到岗', value: props.info.availableDate },
+  { label: 'GitHub', value: props.info.github },
 ].filter((row) => row.value)
 </script>
 

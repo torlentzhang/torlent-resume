@@ -13,5 +13,5 @@ export const personalInfo: PersonalInfo = {
   education: '硕士',
   phone: '138-0000-0000',
   email: 'zhangsan@example.com',
-  availableDate: '1个月内',
+  github: 'https://github.com/zhangsan',
 }

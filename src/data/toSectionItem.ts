@@ -68,9 +68,11 @@ export function portfolioToItems(list: PortfolioProject[]): SectionItem[] {
     title: project.name,
     period: project.period,
     description: project.description,
+    descriptionLabel: '项目介绍',
     tags: project.tags,
     techStack: project.techStack,
     url: project.url,
-    items: project.highlights,
+    items: [],
+    groups: [{ label: '项目亮点', items: project.highlights }],
   }))
 }

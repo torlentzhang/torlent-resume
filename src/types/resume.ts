@@ -96,7 +96,7 @@ export interface PersonalInfo {
   education: string
   phone: string
   email: string
-  availableDate: string
+  github: string
 }
 
 /**
